@@ -1,0 +1,513 @@
+{
+  "name": "solo-0162-affinity-kiln",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "affinitykiln.schema",
+      "responsibility": "Interaction records and strictly typed catalog keys.",
+      "paths": [
+        "affinitykiln/schema.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.catalog",
+      "responsibility": "Stable ordinal assignment for users and items including cold entities.",
+      "paths": [
+        "affinitykiln/catalog.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.observations",
+      "responsibility": "Coalesce repeated interaction strengths before weighting.",
+      "paths": [
+        "affinitykiln/observations.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.sparse",
+      "responsibility": "Store both physical row access and transposed interaction access.",
+      "paths": [
+        "affinitykiln/sparse.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.confidence",
+      "responsibility": "Map raw behavior totals to positive confidence with a unit missing baseline.",
+      "paths": [
+        "affinitykiln/confidence.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.factors",
+      "responsibility": "Immutable factor generations and dimensional validation.",
+      "paths": [
+        "affinitykiln/factors.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.initialize",
+      "responsibility": "Seed factors reproducibly with centered small random values.",
+      "paths": [
+        "affinitykiln/initialize.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.numeric.inner",
+      "responsibility": "Stable dot products and residual norms for factor vectors.",
+      "paths": [
+        "affinitykiln/numeric/inner.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.numeric.gram",
+      "responsibility": "Form the shared Gram matrix across the complete opposite factor table.",
+      "paths": [
+        "affinitykiln/numeric/gram.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.numeric.equation",
+      "responsibility": "Apply observed confidence corrections to all-item ridge normal equations.",
+      "paths": [
+        "affinitykiln/numeric/equation.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.numeric.ldlt",
+      "responsibility": "Symmetric LDL factorization with positive pivot checks.",
+      "paths": [
+        "affinitykiln/numeric/ldlt.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.numeric.solve",
+      "responsibility": "Solve a symmetric normal equation and calculate its residual.",
+      "paths": [
+        "affinitykiln/numeric/solve.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.training.half",
+      "responsibility": "Update one side using an immutable opposite generation.",
+      "paths": [
+        "affinitykiln/training/half.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.training.objective",
+      "responsibility": "Compute the exact implicit objective without materializing unobserved pairs.",
+      "paths": [
+        "affinitykiln/training/objective.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.training.round",
+      "responsibility": "Bind user and item half-updates into a single completed model version.",
+      "paths": [
+        "affinitykiln/training/round.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.training.session",
+      "responsibility": "Train until a relative objective plateau while retaining accepted generations.",
+      "paths": [
+        "affinitykiln/training/session.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.serving.model",
+      "responsibility": "Tie the learned factor generation to its training identities and policy.",
+      "paths": [
+        "affinitykiln/serving/model.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.serving.fold_in",
+      "responsibility": "Fit an unseen user against the frozen item generation.",
+      "paths": [
+        "affinitykiln/serving/fold_in.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.serving.scoring",
+      "responsibility": "Score a specific identity or external factor against indexed items.",
+      "paths": [
+        "affinitykiln/serving/scoring.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.serving.ranking",
+      "responsibility": "Find the highest scoring eligible products with deterministic tie handling.",
+      "paths": [
+        "affinitykiln/serving/ranking.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.serving.batch",
+      "responsibility": "Dispatch recommendations by query ID while preserving each exclusion mask.",
+      "paths": [
+        "affinitykiln/serving/batch.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.serving.wire",
+      "responsibility": "Round-trip the versioned factor model through portable JSON.",
+      "paths": [
+        "affinitykiln/serving/wire.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.evaluation.holdout",
+      "responsibility": "Split one known item per eligible user without changing catalog identities.",
+      "paths": [
+        "affinitykiln/evaluation/holdout.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.evaluation.metrics",
+      "responsibility": "Compute recall and discounted rank for held-out single-item judgments.",
+      "paths": [
+        "affinitykiln/evaluation/metrics.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.evaluation.reference",
+      "responsibility": "Explicit dense objective for bounded numerical comparison.",
+      "paths": [
+        "affinitykiln/evaluation/reference.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.evaluation.coverage",
+      "responsibility": "Count catalog exposure and mean recommendation overlap across users.",
+      "paths": [
+        "affinitykiln/evaluation/coverage.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.evaluation.explain",
+      "responsibility": "Expose weighted positive and baseline normal-equation contributions for a user.",
+      "paths": [
+        "affinitykiln/evaluation/explain.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.example_data",
+      "responsibility": "Build a tiny interaction history including cold users and repeated positives.",
+      "paths": [
+        "affinitykiln/example_data.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.workflows",
+      "responsibility": "Run training, retrieval, evaluation, fold-in and round-trip examples.",
+      "paths": [
+        "affinitykiln/workflows.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.__init__",
+      "responsibility": "Public implicit-feedback training and model interfaces.",
+      "paths": [
+        "affinitykiln/__init__.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.__main__",
+      "responsibility": "Print reproducible library examples.",
+      "paths": [
+        "affinitykiln/__main__.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.numeric.cg",
+      "responsibility": "用矩阵无关迭代求解正规方程",
+      "paths": [
+        "affinitykiln/numeric/cg.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.training.iterative",
+      "responsibility": "在有界预算下更新两侧因子",
+      "paths": [
+        "affinitykiln/training/iterative.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "sparse_objective",
+      "name": "sparse objective",
+      "entry": "affinitykiln/__main__.py",
+      "success": "稀疏算法和全矩阵目标一致",
+      "failure": "只累计已观测项会低估目标",
+      "verification": "python3 -B -m affinitykiln 'sparse objective'",
+      "steps": [
+        "装载 sparse objective 样例的公开输入",
+        "稀疏算法和全矩阵目标一致"
+      ],
+      "module_ids": [
+        "affinitykiln.sparse",
+        "affinitykiln.confidence",
+        "affinitykiln.numeric.gram",
+        "affinitykiln.training.objective",
+        "affinitykiln.evaluation.reference"
+      ]
+    },
+    {
+      "id": "iterative_normal_equations",
+      "name": "iterative normal equations",
+      "entry": "affinitykiln/__main__.py",
+      "success": "迭代预算内更新两侧并汇报残差",
+      "failure": "超出预算保留可见的未收敛状态",
+      "verification": "python3 -B -m affinitykiln 'iterative normal equations'",
+      "steps": [
+        "装载 iterative normal equations 样例的公开输入",
+        "迭代预算内更新两侧并汇报残差"
+      ],
+      "module_ids": [
+        "affinitykiln.numeric.cg",
+        "affinitykiln.numeric.gram",
+        "affinitykiln.training.iterative",
+        "affinitykiln.training.objective"
+      ]
+    },
+    {
+      "id": "normal_equation_residual",
+      "name": "normal equation residual",
+      "entry": "affinitykiln/__main__.py",
+      "success": "完成交替两侧的闭式更新",
+      "failure": "分解遇到非正主元时失败",
+      "verification": "python3 -B -m affinitykiln 'normal equation residual'",
+      "steps": [
+        "装载 normal equation residual 样例的公开输入",
+        "完成交替两侧的闭式更新"
+      ],
+      "module_ids": [
+        "affinitykiln.numeric.equation",
+        "affinitykiln.numeric.solve",
+        "affinitykiln.training.half",
+        "affinitykiln.training.round"
+      ]
+    },
+    {
+      "id": "training_trajectory",
+      "name": "training trajectory",
+      "entry": "affinitykiln/__main__.py",
+      "success": "目标沿更新代际逐步下降",
+      "failure": "目标异常上升时拒绝该次更新",
+      "verification": "python3 -B -m affinitykiln 'training trajectory'",
+      "steps": [
+        "装载 training trajectory 样例的公开输入",
+        "目标沿更新代际逐步下降"
+      ],
+      "module_ids": [
+        "affinitykiln.training.objective",
+        "affinitykiln.training.round",
+        "affinitykiln.training.session"
+      ]
+    },
+    {
+      "id": "cold_empty_user",
+      "name": "cold empty user",
+      "entry": "affinitykiln/__main__.py",
+      "success": "空交互身份得到零向量",
+      "failure": "忽略未观测基数会改变正规方程",
+      "verification": "python3 -B -m affinitykiln 'cold empty user'",
+      "steps": [
+        "装载 cold empty user 样例的公开输入",
+        "空交互身份得到零向量"
+      ],
+      "module_ids": [
+        "affinitykiln.sparse",
+        "affinitykiln.training.half",
+        "affinitykiln.training.session"
+      ]
+    },
+    {
+      "id": "new_user_fold_in",
+      "name": "new user fold-in",
+      "entry": "affinitykiln/__main__.py",
+      "success": "新用户与现有物品向量一起使用",
+      "failure": "未知物品或非正强度被拒绝",
+      "verification": "python3 -B -m affinitykiln 'new user fold-in'",
+      "steps": [
+        "装载 new user fold-in 样例的公开输入",
+        "新用户与现有物品向量一起使用"
+      ],
+      "module_ids": [
+        "affinitykiln.serving.model",
+        "affinitykiln.serving.fold_in",
+        "affinitykiln.numeric.equation",
+        "affinitykiln.numeric.solve"
+      ]
+    },
+    {
+      "id": "masked_batch",
+      "name": "masked batch",
+      "entry": "affinitykiln/__main__.py",
+      "success": "每个请求独立应用排除和候选约束",
+      "failure": "未知身份不能评分",
+      "verification": "python3 -B -m affinitykiln 'masked batch'",
+      "steps": [
+        "装载 masked batch 样例的公开输入",
+        "每个请求独立应用排除和候选约束"
+      ],
+      "module_ids": [
+        "affinitykiln.serving.batch",
+        "affinitykiln.serving.ranking",
+        "affinitykiln.serving.scoring"
+      ]
+    },
+    {
+      "id": "version_binding",
+      "name": "version binding",
+      "entry": "affinitykiln/__main__.py",
+      "success": "恢复代际和候选语义",
+      "failure": "因子形状与目录不一致时拒绝",
+      "verification": "python3 -B -m affinitykiln 'version binding'",
+      "steps": [
+        "装载 version binding 样例的公开输入",
+        "恢复代际和候选语义"
+      ],
+      "module_ids": [
+        "affinitykiln.factors",
+        "affinitykiln.serving.model",
+        "affinitykiln.serving.wire"
+      ]
+    },
+    {
+      "id": "holdout_rank_metrics",
+      "name": "holdout rank metrics",
+      "entry": "affinitykiln/__main__.py",
+      "success": "时间留出结果按未来行为计算",
+      "failure": "留出记录提前参与训练时结果失真",
+      "verification": "python3 -B -m affinitykiln 'holdout rank metrics'",
+      "steps": [
+        "装载 holdout rank metrics 样例的公开输入",
+        "时间留出结果按未来行为计算"
+      ],
+      "module_ids": [
+        "affinitykiln.evaluation.holdout",
+        "affinitykiln.evaluation.metrics",
+        "affinitykiln.training.session",
+        "affinitykiln.serving.ranking"
+      ]
+    },
+    {
+      "id": "catalog_coverage",
+      "name": "catalog coverage",
+      "entry": "affinitykiln/__main__.py",
+      "success": "输出服务覆盖和目录覆盖",
+      "failure": "候选过滤后覆盖率下降",
+      "verification": "python3 -B -m affinitykiln 'catalog coverage'",
+      "steps": [
+        "装载 catalog coverage 样例的公开输入",
+        "输出服务覆盖和目录覆盖"
+      ],
+      "module_ids": [
+        "affinitykiln.serving.ranking",
+        "affinitykiln.evaluation.coverage",
+        "affinitykiln.catalog"
+      ]
+    },
+    {
+      "id": "contribution_diagnostics",
+      "name": "contribution diagnostics",
+      "entry": "affinitykiln/__main__.py",
+      "success": "输出观测项置信度和目标贡献",
+      "failure": "解释若使用另一版因子会和得分冲突",
+      "verification": "python3 -B -m affinitykiln 'contribution diagnostics'",
+      "steps": [
+        "装载 contribution diagnostics 样例的公开输入",
+        "输出观测项置信度和目标贡献"
+      ],
+      "module_ids": [
+        "affinitykiln.confidence",
+        "affinitykiln.evaluation.explain",
+        "affinitykiln.serving.scoring"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "sparse_objective",
+        "description": "稀疏算法和全矩阵目标一致",
+        "workflow_ids": [
+          "sparse_objective"
+        ]
+      },
+      {
+        "id": "iterative_normal_equations",
+        "description": "迭代预算内更新两侧并汇报残差",
+        "workflow_ids": [
+          "iterative_normal_equations"
+        ]
+      },
+      {
+        "id": "normal_equation_residual",
+        "description": "完成交替两侧的闭式更新",
+        "workflow_ids": [
+          "normal_equation_residual"
+        ]
+      },
+      {
+        "id": "training_trajectory",
+        "description": "目标沿更新代际逐步下降",
+        "workflow_ids": [
+          "training_trajectory"
+        ]
+      },
+      {
+        "id": "cold_empty_user",
+        "description": "空交互身份得到零向量",
+        "workflow_ids": [
+          "cold_empty_user"
+        ]
+      },
+      {
+        "id": "new_user_fold_in",
+        "description": "新用户与现有物品向量一起使用",
+        "workflow_ids": [
+          "new_user_fold_in"
+        ]
+      },
+      {
+        "id": "masked_batch",
+        "description": "每个请求独立应用排除和候选约束",
+        "workflow_ids": [
+          "masked_batch"
+        ]
+      },
+      {
+        "id": "version_binding",
+        "description": "恢复代际和候选语义",
+        "workflow_ids": [
+          "version_binding"
+        ]
+      },
+      {
+        "id": "holdout_rank_metrics",
+        "description": "时间留出结果按未来行为计算",
+        "workflow_ids": [
+          "holdout_rank_metrics"
+        ]
+      },
+      {
+        "id": "catalog_coverage",
+        "description": "输出服务覆盖和目录覆盖",
+        "workflow_ids": [
+          "catalog_coverage"
+        ]
+      },
+      {
+        "id": "contribution_diagnostics",
+        "description": "输出观测项置信度和目标贡献",
+        "workflow_ids": [
+          "contribution_diagnostics"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q affinitykiln",
+  "run_command": "python3 -B -m affinitykiln",
+  "workflow_checks": [
+    {
+      "workflow_id": "sparse_objective",
+      "command": "python3 -B -m affinitykiln 'sparse objective'"
+    },
+    {
+      "workflow_id": "iterative_normal_equations",
+      "command": "python3 -B -m affinitykiln 'iterative normal equations'"
+    },
+    {
+      "workflow_id": "normal_equation_residual",
+      "command": "python3 -B -m affinitykiln 'normal equation residual'"
+    },
+    {
+      "workflow_id": "training_trajectory",
+      "command": "python3 -B -m affinitykiln 'training trajectory'"
+    },
+    {
+      "workflow_id": "cold_empty_user",
+      "command": "python3 -B -m affinitykiln 'cold empty user'"
+    },
+    {
+      "workflow_id": "new_user_fold_in",
+      "command": "python3 -B -m affinitykiln 'new user fold-in'"
+    },
+    {
+      "workflow_id": "masked_batch",
+      "command": "python3 -B -m affinitykiln 'masked batch'"
+    },
+    {
+      "workflow_id": "version_binding",
+      "command": "python3 -B -m affinitykiln 'version binding'"
+    },
+    {
+      "workflow_id": "holdout_rank_metrics",
+      "command": "python3 -B -m affinitykiln 'holdout rank metrics'"
+    },
+    {
+      "workflow_id": "catalog_coverage",
+      "command": "python3 -B -m affinitykiln 'catalog coverage'"
+    },
+    {
+      "workflow_id": "contribution_diagnostics",
+      "command": "python3 -B -m affinitykiln 'contribution diagnostics'"
+    }
+  ]
+}
