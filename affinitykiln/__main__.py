@@ -4,6 +4,9 @@ import sys
 from .workflows import run
 
 def main(argv):
+    if argv and argv[0] in {"calibration", "display-calibration", "display_calibration", "displaycal"}:
+        from .displaycal.cli import main as calibration_main
+        return calibration_main(argv[1:])
     if len(argv) > 1:
         raise SystemExit('usage: python3 -m affinitykiln [workflow name]')
     if not argv:
@@ -17,4 +20,4 @@ def main(argv):
     raise SystemExit(f'unknown workflow: {argv[0]}')
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    raise SystemExit(main(sys.argv[1:]))
