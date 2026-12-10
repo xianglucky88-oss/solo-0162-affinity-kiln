@@ -19,6 +19,7 @@ from .evaluation.holdout import leave_last
 from .evaluation.metrics import metrics
 from .evaluation.coverage import coverage
 from .evaluation.explain import contributions
+from .federated.workflow import run_federated_demo
 
 def run():
     catalog,events=example();data=Sparse.build(catalog,events);conf=Confidence(3,True);initial=initialize(catalog,3)
@@ -35,4 +36,5 @@ def run():
     train,held=leave_last(events);s=Sparse.build(catalog,train);f,_=fit(s,initial,conf);held_model=Model(catalog,f,conf,.2);rankings={u:rank(held_model,user_vector(held_model,u),3,[e.item for e in train if e.user==u]) for u in held};yield 'holdout rank metrics',metrics(rankings,held)
     yield 'catalog coverage',coverage(result,catalog)
     yield 'contribution diagnostics',contributions(m,'ada',[('amber',5),('basalt',1)])
+    yield 'federated joint ranking',run_federated_demo()
 

@@ -39,6 +39,11 @@ An implicit-feedback factor learning library. Weighted observations distinguish 
 - `affinitykiln/evaluation/reference.py` — Explicit dense objective for bounded numerical comparison.
 - `affinitykiln/evaluation/coverage.py` — Count catalog exposure and mean recommendation overlap across users.
 - `affinitykiln/evaluation/explain.py` — Expose weighted positive and baseline normal-equation contributions for a user.
+- `affinitykiln/federated/coords.py` — Fit and compose invertible coordinate changes (including unequal scaling), deriving the score-preserving user map Q^{-T}.
+- `affinitykiln/federated/site.py` — Site-local model boundary; only overlap item vectors and external-vector local scoring leave the site, full factors never do.
+- `affinitykiln/federated/calibration.py` — Recover site transforms from overlap items, route through intermediate sites, and report rank-deficient or path-inconsistent exclusions.
+- `affinitykiln/federated/joint.py` — Merge local sharded scores into one joint ranking with existing exclusion, tie order and item identity rules.
+- `affinitykiln/federated/demo.py` — Derive re-coordinated same-version sites and centralized reference scores for verification.
 - `affinitykiln/example_data.py` — Build a tiny interaction history including cold users and repeated positives.
 - `affinitykiln/workflows.py` — Run training, retrieval, evaluation, fold-in and round-trip examples.
 - `affinitykiln/__init__.py` — Public implicit-feedback training and model interfaces.
@@ -61,5 +66,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `holdout_rank_metrics`：时间留出结果按未来行为计算。留出记录提前参与训练时结果失真。
 - `catalog_coverage`：输出服务覆盖和目录覆盖。候选过滤后覆盖率下降。
 - `contribution_diagnostics`：输出观测项置信度和目标贡献。解释若使用另一版因子会和得分冲突。
+- `federated joint ranking`：各站完整模型留在本地，仅靠重叠物品恢复可逆坐标变换后联合出榜；秩不足重叠或多路径分数不一致的站被列出原因并排除，分片打分对集中式参照的绝对误差不超过 1e-8。
 
 公开工作流使用离线样例。测试套件延期。
