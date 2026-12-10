@@ -33,6 +33,7 @@ An implicit-feedback factor learning library. Weighted observations distinguish 
 - `affinitykiln/serving/scoring.py` — Score a specific identity or external factor against indexed items.
 - `affinitykiln/serving/ranking.py` — Find the highest scoring eligible products with deterministic tie handling.
 - `affinitykiln/serving/batch.py` — Dispatch recommendations by query ID while preserving each exclusion mask.
+- `affinitykiln/serving/gaussian.py` — Gaussian fold-in posterior (mean, covariance, precision), reproducible factor draws from caller standard normal vectors, sharded top-k delivery and listing-frequency reports.
 - `affinitykiln/serving/wire.py` — Round-trip the versioned factor model through portable JSON.
 - `affinitykiln/evaluation/holdout.py` — Split one known item per eligible user without changing catalog identities.
 - `affinitykiln/evaluation/metrics.py` — Compute recall and discounted rank for held-out single-item judgments.
@@ -61,5 +62,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `holdout_rank_metrics`：时间留出结果按未来行为计算。留出记录提前参与训练时结果失真。
 - `catalog_coverage`：输出服务覆盖和目录覆盖。候选过滤后覆盖率下降。
 - `contribution_diagnostics`：输出观测项置信度和目标贡献。解释若使用另一版因子会和得分冲突。
+- `gaussian_fold_in_delivery`：高斯折入后验均值等于集中折入解，协方差为精度逆，调用方标准正态向量复现抽样因子；同一抽样跨分片共用因子，入榜频率与实际交付榜单一致，排除与可售条件只决定出榜资格；行为、目录或代际不齐时只返回失败状态，不交付频率。
 
 公开工作流使用离线样例。测试套件延期。

@@ -21,9 +21,10 @@ python3 -B -m affinitykiln
 - `holdout rank metrics`：时间留出结果按未来行为计算
 - `catalog coverage`：输出服务覆盖和目录覆盖
 - `contribution diagnostics`：输出观测项置信度和目标贡献
+- `gaussian fold-in delivery`：高斯折入后验、可复现抽样因子、分片入榜频率
 
 ## 库入口
 
-`Catalog`, `Interaction`, `Sparse.build`, `Confidence`, `initialize`, `fit`, `Model`, `fold_in`, `rank`, `batch`.
+`Catalog`, `Interaction`, `Sparse.build`, `Confidence`, `initialize`, `fit`, `Model`, `fold_in`, `rank`, `batch`, `fold_in_posterior`, `sample_factor`, `sample_factors`, `Shard`, `deliver`, `entry_frequency`.
 
 命令末尾可加单个工作流名称。构建使用 `python3 -m compileall -q affinitykiln`。自动测试留待后续，公开工作流可离线运行。

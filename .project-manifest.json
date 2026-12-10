@@ -232,6 +232,13 @@
       "paths": [
         "affinitykiln/training/iterative.py"
       ]
+    },
+    {
+      "id": "affinitykiln.serving.gaussian",
+      "responsibility": "高斯折入后验的均值、协方差与精度，可复现抽样因子，分片出榜与入榜频率。",
+      "paths": [
+        "affinitykiln/serving/gaussian.py"
+      ]
     }
   ],
   "workflows": [
@@ -427,6 +434,27 @@
         "affinitykiln.evaluation.explain",
         "affinitykiln.serving.scoring"
       ]
+    },
+    {
+      "id": "gaussian_fold_in_delivery",
+      "name": "gaussian fold-in delivery",
+      "entry": "affinitykiln/__main__.py",
+      "success": "后验均值等于集中折入解，抽样因子可复现，分片共用同一因子且频率与交付榜单一致",
+      "failure": "行为、目录或代际不齐时只返回失败状态，不交付完整频率",
+      "verification": "python3 -B -m affinitykiln 'gaussian fold-in delivery'",
+      "steps": [
+        "装载 gaussian fold-in delivery 样例的公开输入",
+        "计算高斯折入后验均值、协方差与精度",
+        "按调用方标准正态向量抽样用户因子并分片出榜",
+        "汇总入榜频率并核对交付榜单"
+      ],
+      "module_ids": [
+        "affinitykiln.serving.gaussian",
+        "affinitykiln.numeric.gram",
+        "affinitykiln.numeric.equation",
+        "affinitykiln.numeric.ldlt",
+        "affinitykiln.numeric.inner"
+      ]
     }
   ],
   "complexity": {
@@ -506,6 +534,13 @@
         "description": "输出观测项置信度和目标贡献",
         "workflow_ids": [
           "contribution_diagnostics"
+        ]
+      },
+      {
+        "id": "gaussian_fold_in_delivery",
+        "description": "高斯折入后验、可复现抽样因子与分片入榜频率",
+        "workflow_ids": [
+          "gaussian_fold_in_delivery"
         ]
       }
     ]

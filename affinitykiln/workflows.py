@@ -1,5 +1,6 @@
 """Run training, retrieval, evaluation, fold-in and round-trip examples."""
 from math import isclose
+from random import Random
 from .example_data import example
 from .sparse import Sparse
 from .confidence import Confidence
@@ -15,6 +16,9 @@ from .serving.ranking import rank
 from .serving.scoring import user_vector
 from .serving.batch import Request,batch
 from .serving.wire import encode,decode
+from .serving.gaussian import (
+    Shard,fold_in_posterior,sample_factors,deliver,entry_frequency,
+)
 from .evaluation.holdout import leave_last
 from .evaluation.metrics import metrics
 from .evaluation.coverage import coverage
@@ -35,4 +39,20 @@ def run():
     train,held=leave_last(events);s=Sparse.build(catalog,train);f,_=fit(s,initial,conf);held_model=Model(catalog,f,conf,.2);rankings={u:rank(held_model,user_vector(held_model,u),3,[e.item for e in train if e.user==u]) for u in held};yield 'holdout rank metrics',metrics(rankings,held)
     yield 'catalog coverage',coverage(result,catalog)
     yield 'contribution diagnostics',contributions(m,'ada',[('amber',5),('basalt',1)])
+    posterior=fold_in_posterior(m,[('amber',5),('basalt',1)])
+    assert all(isclose(a,b,abs_tol=1e-12) for a,b in zip(posterior.mean,fold_in(m,[('amber',5),('basalt',1)])))
+    rng=Random(20261209);normals={f'draw-{i:02d}':tuple(rng.gauss(0,1) for _ in range(m.factors.rank)) for i in range(12)}
+    draws=sample_factors(posterior,normals)
+    shards=(Shard('left',('amber','basalt')),Shard('right',('cobalt','dune','ember')))
+    delivery=deliver(m,[('amber',5),('basalt',1)],normals,shards,2,excluded=('amber',))
+    assert delivery.status.ok and delivery.frequencies.draws==len(draws)
+    assert all(abs(entry_frequency(delivery.frequencies,key)-delivery.frequencies.counts[key]/12)<=1e-15 for key in delivery.eligible)
+    assert all(next(d.draw_id for d in delivery.deliveries if d.draw_id==did) for did in normals)
+    yield 'gaussian fold-in delivery',{
+        'generation':posterior.generation,
+        'mean':list(posterior.mean),
+        'covariance':[list(row) for row in posterior.covariance],
+        'frequencies':{key:delivery.frequencies.frequencies[key] for key in delivery.eligible},
+        'first_draw':[list(delivery.deliveries[0].factor),[[k,v] for k,v in delivery.deliveries[0].ranking]],
+    }
 
