@@ -43,6 +43,9 @@ An implicit-feedback factor learning library. Weighted observations distinguish 
 - `affinitykiln/workflows.py` — Run training, retrieval, evaluation, fold-in and round-trip examples.
 - `affinitykiln/__init__.py` — Public implicit-feedback training and model interfaces.
 - `affinitykiln/__main__.py` — Print reproducible library examples.
+- `affinitykiln/sites.py` — Site-resident raw behavior shards; round-barriered collection of per-pair cumulative strengths (with exact-sum partials), global table merge, round-by-round equivalence to centralized training (≤1e-8), and same-round model/loss publication.
+- `affinitykiln/federated.py` — Alternative vocabulary/aliases for the site-partitioned joint trainer.
+- `affinitykiln/__main__.py` — Print reproducible library examples.
 
 ## Runtime
 
@@ -61,5 +64,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `holdout_rank_metrics`：时间留出结果按未来行为计算。留出记录提前参与训练时结果失真。
 - `catalog_coverage`：输出服务覆盖和目录覆盖。候选过滤后覆盖率下降。
 - `contribution_diagnostics`：输出观测项置信度和目标贡献。解释若使用另一版因子会和得分冲突。
+- `site_joint_training`：同一组行为按站拆分、同一用户物品的多笔行为跨站拆分、加入空分站时，每轮用户因子、物品因子和整批损失与集中训练参考绝对误差不超过 1e-8；原始行为明细留站，跨站累计强度合并后再套用原置信度与目录内未观测项口径；必需分站本轮贡献未到齐或轮次/代际错位时不发布混轮或残缺模型；发布模型与损失属于同一轮，既有批量推荐入口可用该轮模型复核分数和同分排序。
 
 公开工作流使用离线样例。测试套件延期。

@@ -1,0 +1,9 @@
+{
+  "site_id": "north",
+  "events": [
+    {"user": "ada", "item": "amber", "strength": 3.0},
+    {"user": "ada", "item": "amber", "strength": 2.0},
+    {"user": "ada", "item": "basalt", "strength": 1.0},
+    {"user": "cato", "item": "cobalt", "strength": 4.0}
+  ]
+}

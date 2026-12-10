@@ -232,6 +232,20 @@
       "paths": [
         "affinitykiln/training/iterative.py"
       ]
+    },
+    {
+      "id": "affinitykiln.sites",
+      "responsibility": "站点留存原始行为明细，按轮屏障汇聚分站累计强度，逐轮复现集中训练并绑定同轮发布",
+      "paths": [
+        "affinitykiln/sites.py"
+      ]
+    },
+    {
+      "id": "affinitykiln.federated",
+      "responsibility": "分站联合训练的别名词汇入口",
+      "paths": [
+        "affinitykiln/federated.py"
+      ]
     }
   ],
   "workflows": [
@@ -427,6 +441,32 @@
         "affinitykiln.evaluation.explain",
         "affinitykiln.serving.scoring"
       ]
+    },
+    {
+      "id": "site_joint_training",
+      "name": "site joint training",
+      "entry": "affinitykiln/__main__.py",
+      "success": "按站拆分、同用户物品行为跨站拆分、加入空分站三种布局的每轮用户因子、物品因子与整批损失和集中训练参考绝对误差不超过1e-8；缺站本轮贡献未到齐不发布，发布模型与损失同轮且批量入口可复核分数与同分排序",
+      "failure": "跨站重复行为未先累计强度或轮次/代际错位时因子或损失超差，或发布混轮、残缺模型",
+      "verification": "python3 -B -m affinitykiln 'site joint training'",
+      "steps": [
+        "装载同一组行为的三种分站布局（按站拆分、跨站拆分同一用户物品、加入空站）",
+        "各站原始明细留站，仅上报逐对累计强度与精确求和部分",
+        "协调器按轮屏障收齐必需分站贡献，合并完整行为表并复用既有轮更新",
+        "逐轮比对集中参考的用户因子、物品因子和整批损失（阈值1e-8）",
+        "验证缺站阻断、混轮拒绝、同轮发布绑定与批量分数/同分排序复核"
+      ],
+      "module_ids": [
+        "affinitykiln.sites",
+        "affinitykiln.federated",
+        "affinitykiln.observations",
+        "affinitykiln.confidence",
+        "affinitykiln.training.round",
+        "affinitykiln.training.objective",
+        "affinitykiln.serving.model",
+        "affinitykiln.serving.batch",
+        "affinitykiln.serving.ranking"
+      ]
     }
   ],
   "complexity": {
@@ -506,6 +546,13 @@
         "description": "输出观测项置信度和目标贡献",
         "workflow_ids": [
           "contribution_diagnostics"
+        ]
+      },
+      {
+        "id": "site_joint_training",
+        "description": "原始行为明细留站，分站累计强度联合训练，轮屏障与同轮发布绑定，逐轮与集中参考1e-8一致",
+        "workflow_ids": [
+          "site_joint_training"
         ]
       }
     ]

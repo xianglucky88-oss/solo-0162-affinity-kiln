@@ -52,6 +52,10 @@
     {
       "workflow_id": "contribution_diagnostics",
       "command": "python3 -B -m affinitykiln 'contribution diagnostics'"
+    },
+    {
+      "workflow_id": "site_joint_training",
+      "command": "python3 -B -m affinitykiln 'site joint training'"
     }
   ]
 }

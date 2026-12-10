@@ -4,6 +4,9 @@ import sys
 from .workflows import run
 
 def main(argv):
+    if argv and argv[0] in ('site-joint', 'site_joint'):
+        from .sites import cli as site_cli
+        raise SystemExit(site_cli(argv[1:]))
     if len(argv) > 1:
         raise SystemExit('usage: python3 -m affinitykiln [workflow name]')
     if not argv:
